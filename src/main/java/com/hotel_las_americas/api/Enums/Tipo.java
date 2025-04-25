@@ -5,11 +5,13 @@
 package com.hotel_las_americas.api.Enums;
 
 /**
- *
+ *identicador(nombre) cacidad
  * @author julianB
  */
 public enum Tipo {
   SENCILLA,
   DOBLE,
   FAMILIAR
+  //TRIPLE
+  
 }

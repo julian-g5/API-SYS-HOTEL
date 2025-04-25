@@ -12,12 +12,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.sql.Types;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.UUID;
+import org.hibernate.annotations.JdbcTypeCode;
 
 
 /**
@@ -32,8 +34,9 @@ import java.util.UUID;
 @Table(name = "facturas")
 public class Factura {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @JdbcTypeCode(Types.VARCHAR)        
+    private UUID id;
 
     @Column(nullable = false, length = 20)
     private String consecutivo;

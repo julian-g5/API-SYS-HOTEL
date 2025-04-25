@@ -14,7 +14,10 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  *
@@ -23,6 +26,9 @@ import lombok.Data;
 @Entity
 @Table(name = "roles")
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class Rol {
    @Id
    @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,5 +38,11 @@ public class Rol {
    private RolName rolName;
    @Column(name ="descripcion")
    private String descripcion;
+
+    public Rol(RolName rolName, String descripcion) {
+        this.rolName = rolName;
+        this.descripcion = descripcion;
+    }
+   
    
 }

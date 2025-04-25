@@ -12,10 +12,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.sql.Types;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
 
 /**
  *
@@ -29,13 +32,14 @@ import lombok.NoArgsConstructor;
 @Builder
 public class Usuario {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @JdbcTypeCode(Types.VARCHAR)        
+    private UUID id;
     @Column(name = "user_name",unique = true,length = 50)
     private String userName;
     @Column(name = "password",length = 12)
     private String password;
-    
+  
     private Boolean activo;
     @JoinColumn(name = "roles_id")
     @ManyToOne

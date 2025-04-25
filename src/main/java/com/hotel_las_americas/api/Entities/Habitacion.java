@@ -18,6 +18,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.ColumnDefault;
 
 
 /**
@@ -47,6 +48,16 @@ public class Habitacion {
     private int piso;
     @Column(name="numero",nullable = false)
     private int numero;
+    @Column()
+    private Boolean libre;
+    
+    @Column()
+    private Boolean enServicio;
+    
+    // poner numero de camas 
+    //tpos de cama 
+    
+    
     
     @PrePersist
     protected  void  onCreate(){
@@ -60,7 +71,13 @@ public class Habitacion {
                setTipo(Tipo.DOBLE);
            }else if(getCapacidad()>2){
                setTipo(Tipo.FAMILIAR);
-           }   
+           }
+           if(libre== null){
+               libre=true;
+           }
+           if(enServicio== null){
+               enServicio=true;
+           }
        } 
        
     }
