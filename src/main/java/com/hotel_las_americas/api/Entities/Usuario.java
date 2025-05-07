@@ -37,11 +37,19 @@ public class Usuario {
     private UUID id;
     @Column(name = "user_name",unique = true,length = 50)
     private String userName;
-    @Column(name = "password",length = 12)
+    @Column(name = "password",length = 255)
     private String password;
   
     private Boolean activo;
     @JoinColumn(name = "roles_id")
     @ManyToOne
     private Rol rol;
+
+    public Usuario(String userName, String password, Rol rol, Boolean activo) {
+        this.userName = userName;
+        this.password = password;
+        this.activo = activo;
+        this.rol = rol;
+    }
+    
 }

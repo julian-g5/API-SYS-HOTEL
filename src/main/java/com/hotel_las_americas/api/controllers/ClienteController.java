@@ -20,7 +20,7 @@ public class ClienteController {
     @Autowired
     private ClienteService clienteService;
 
-    @GetMapping
+    @GetMapping("/getClientes")
     public ResponseEntity<List<Cliente>> listarClientes() {
         List<Cliente> clientes = clienteService.getClientes();
         return ResponseEntity.ok(clientes);
