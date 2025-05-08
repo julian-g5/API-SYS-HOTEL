@@ -57,7 +57,7 @@ public class RolController {
             
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> eliminarRol(@PathVariable Integer id) {
         try {
             rolService.delete(id);

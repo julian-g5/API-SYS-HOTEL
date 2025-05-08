@@ -58,7 +58,7 @@ public class UsuarioService implements UserDetailsService {
         Usuario user = iUsuarioRepo.findByUserName(username)
                 .orElseThrow(() -> new UsernameNotFoundException("user not found"));
         SimpleGrantedAuthority authority = new SimpleGrantedAuthority(user.getRol().getRolName().toString());
-        return new org.springframework.security.core.userdetails.User(user.getUserName(), user.getPassword(), Collections.singleton(authority));
+        return new org.springframework.security.core.userdetails.User(user.getUsername(), user.getPassword(), Collections.singleton(authority));
 
     }
 

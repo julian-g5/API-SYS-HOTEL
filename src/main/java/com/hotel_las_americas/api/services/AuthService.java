@@ -60,7 +60,7 @@ public class AuthService {
             throw new IllegalArgumentException("El nombre de usuario ya existe");
         }
 
-        Rol roleUser = roleRepository.findByRolName(RolName.RECEPCIONISTA).orElseThrow(()->new RuntimeException("Rol no encontrado"));
+        Rol roleUser = roleRepository.findByRolName(newUserDto.getRolName()).orElseThrow(()->new RuntimeException("Rol no encontrado"));
         Usuario user = new Usuario(newUserDto.getUserName(),passwordEncoder.encode(newUserDto.getPassword()),roleUser,true);
        /* Usuario u = Usuario.builder().activo(true)
                 .password(passwordEncoder.encode(newUserDto.getPassword()))

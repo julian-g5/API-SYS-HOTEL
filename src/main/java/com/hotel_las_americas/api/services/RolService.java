@@ -5,6 +5,7 @@
 package com.hotel_las_americas.api.services;
 
 import com.hotel_las_americas.api.Entities.Rol;
+import com.hotel_las_americas.api.Enums.RolName;
 import com.hotel_las_americas.api.Repositories.IRolRepo;
 import java.util.List;
 import java.util.Optional;
@@ -34,6 +35,10 @@ public class RolService {
 
     public void delete(Integer id) {
         iRolRepo.deleteById(id); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    public Rol getByRolName(RolName rolName) {
+        return iRolRepo.getByRolName(rolName); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
 }
