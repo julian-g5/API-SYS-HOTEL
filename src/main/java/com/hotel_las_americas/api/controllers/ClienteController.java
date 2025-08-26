@@ -21,9 +21,9 @@ public class ClienteController {
     private ClienteService clienteService;
 
     @GetMapping("/getClientes")
-    public ResponseEntity<List<Cliente>> listarClientes() {
+    public List<Cliente> listarClientes() {
         List<Cliente> clientes = clienteService.getClientes();
-        return ResponseEntity.ok(clientes);
+        return clientes;
     }
 
     @GetMapping("getById/{id}")

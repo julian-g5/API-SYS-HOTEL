@@ -27,15 +27,17 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
-    
+
     private final AuthService authService;
-    
+
     @Autowired
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
 
-    
+    @CrossOrigin(
+            origins = "http://localhost:3000"
+    )
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody UsuarioDTO userDto, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
@@ -60,8 +62,8 @@ public class AuthController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         } catch (Exception ex) {
-             return ResponseEntity.internalServerError().body(ex.getMessage());
-           
+            return ResponseEntity.internalServerError().body(ex.getMessage());
+
         }
     }
 
